@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAVA – Address Validation Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0d1b2a;
+            color: #e0e5eb;
+            padding: 20px;
+        }
+
+        /* ----------------- LOGIN / SIGNUP ----------------- */
+
+        .auth-container {
+            width: 380px;
+            background: #1b263b;
+            padding: 25px;
+            margin: 40px auto;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .auth-container h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .auth-container input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #0f1e33;
+            border: none;
+            color: #e4ecf3;
+            border-radius: 10px;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff6b35;
+            border: none;
+            color: white;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .auth-btn:hover {
+            background: #ff8658;
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .toggle-text span {
+            color: #ff6b35;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* ----------------- MAIN DASHBOARD ----------------- */
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #b8c0cc;
+            margin-top: 5px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: none; /* Hidden until login */
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.4);
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #cdd3db;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #0f1e33;
+            color: #e4ecf3;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff6b35;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .btn:hover {
+            background: #ff8658;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #9ca6b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ---------------- LOGIN + SIGNUP SECTION ---------------- -->
+
+    <div id="authSection">
+
+        <!-- LOGIN FORM -->
+        <div id="loginBox" class="auth-container">
+            <h2>Login</h2>
+
+            <input type="email" placeholder="Email" id="loginEmail">
+            <input type="password" placeholder="Password" id="loginPassword">
+
+            <button class="auth-btn" onclick="login()">Login</button>
+
+            <p class="toggle-text">Don't have an account? 
+                <span onclick="showSignup()">Signup</span>
+            </p>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signupBox" class="auth-container hidden">
+            <h2>Signup</h2>
+
+            <input type="text" placeholder="Full Name" id="signupName">
+            <input type="email" placeholder="Email" id="signupEmail">
+            <input type="password" placeholder="Password" id="signupPassword">
+
+            <button class="auth-btn" onclick="signup()">Signup</button>
+
+            <p class="toggle-text">Already have an account? 
+                <span onclick="showLogin()">Login</span>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- ---------------- MAIN DASHBOARD ---------------- -->
+
+    <header id="mainHeader" class="hidden">
+        <h1>AAVA – Address Validation Portal</h1>
+        <p class="subtitle">Authorised Address Validation Agency | Digital Address Ecosystem</p>
+    </header>
+
+    <div class="container" id="dashboard">
+
+        <!-- Address Claim Form -->
+        <section class="card">
+            <h2>1. Submit Address Claim</h2>
+
+            <label>Recipient Name</label>
+            <input type="text" id="addrName" placeholder="Enter recipient name">
+
+            <label>Address Line 1</label>
+            <input type="text" id="addrLine1" placeholder="House No, Street">
+
+            <label>Address Line 2</label>
+            <input type="text" id="addrLine2" placeholder="Landmark (optional)">
+
+            <label>Locality</label>
+            <input type="text" id="addrLocality" placeholder="Locality">
+
+            <label>City</label>
+            <input type="text" id="addrCity" placeholder="City">
+
+            <label>State</label>
+            <input type="text" id="addrState" placeholder="State">
+
+            <label>Pincode</label>
+            <input type="text" id="addrPincode" placeholder="Postal Code">
+
+            <label>Purpose</label>
+            <input type="text" id="addrPurpose" placeholder="Delivery / KYC / Banking">
+
+            <button class="btn" onclick="submitAddress()">Submit Claim</button>
+        </section>
+
+        <!-- Consent Section -->
+        <section class="card">
+            <h2>2. User Consent</h2>
+
+            <label>User ID</label>
+            <input type="text" id="consentUserId" placeholder="Enter User ID">
+
+            <label>Scopes</label>
+            <input type="text" id="consentScope" placeholder="address.validate">
+
+            <label>Validity (Time in seconds)</label>
+            <input type="text" id="consentValidity" placeholder="3600">
+
+            <button class="btn" onclick="generateConsent()">Generate Consent</button>
+        </section>
+
+        <!-- Validation Section -->
+        <section class="card">
+            <h2>3. Validate Address</h2>
+            <p>This step validates the submitted address using AAVA's validation workflow.</p>
+
+            <label>User ID</label>
+            <input type="text" id="validateUserId" placeholder="Enter User ID">
+
+            <button class="btn" onclick="validateAddress()">Validate</button>
+
+            <textarea id="validationResult" placeholder="Validation result will appear here..."></textarea>
+        </section>
+
+        <!-- VAT Section -->
+        <section class="card">
+            <h2>4. Issue VAT (Verified Address Token)</h2>
+            <p>A signed digital token that represents the verified address.</p>
+
+            <label>User ID</label>
+            <input type="text" id="vatUserId" placeholder="Enter User ID">
+
+            <button class="btn" onclick="generateVAT()">Generate VAT</button>
+            <textarea id="vatResult" placeholder="VAT (JWT Token) will appear here..."></textarea>
+        </section>
+
+    </div>
+
+    <footer id="mainFooter" class="hidden">
+        © 2025 AAVA Hackathon Prototype – UI Only
+    </footer>
+
+    <script>
+        // Use the page origin so frontend and backend are same-origin when served by Flask
+        const API_URL = window.location.origin;
+        let currentUser = null;
+
+        function showSignup() {
+            document.getElementById("loginBox").classList.add("hidden");
+            document.getElementById("signupBox").classList.remove("hidden");
+        }
+
+        function showLogin() {
+            document.getElementById("signupBox").classList.add("hidden");
+            document.getElementById("loginBox").classList.remove("hidden");
+        }
+
+        async function signup() {
+            const email = document.getElementById("signupEmail").value;
+            const password = document.getElementById("signupPassword").value;
+
+            if (!email || !password) {
+                alert("Please fill in all fields");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/signup`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    alert("Signup successful! Please login.");
+                    showLogin();
+                } else {
+                    alert(data.error || "Signup failed");
+                }
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+
+        async function login() {
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            if (!email || !password) {
+                alert("Please fill in all fields");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    currentUser = email;
+                    document.getElementById("authSection").style.display = "none";
+                    document.getElementById("mainHeader").classList.remove("hidden");
+                    document.getElementById("dashboard").style.display = "grid";
+                    document.getElementById("mainFooter").classList.remove("hidden");
+                } else {
+                    alert(data.error || "Login failed");
+                }
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+
+        async function submitAddress() {
+            if (!currentUser) {
+                alert("Please login first");
+                return;
+            }
+
+            const address = {
+                user: currentUser,
+                name: document.getElementById("addrName").value,
+                line1: document.getElementById("addrLine1").value,
+                line2: document.getElementById("addrLine2").value,
+                locality: document.getElementById("addrLocality").value,
+                city: document.getElementById("addrCity").value,
+                state: document.getElementById("addrState").value,
+                pincode: document.getElementById("addrPincode").value,
+                purpose: document.getElementById("addrPurpose").value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/submit_address`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(address)
+                });
+
+                const data = await response.json();
+                alert(data.message || "Address submitted successfully");
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+
+        async function generateConsent() {
+            const userId = document.getElementById("consentUserId").value;
+            const scope = document.getElementById("consentScope").value;
+            const validity = document.getElementById("consentValidity").value;
+
+            if (!userId || !scope) {
+                alert("Please fill in all fields");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/consent`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ user: userId, scope, validity })
+                });
+
+                const data = await response.json();
+                alert("Consent token generated: " + data.consent_token);
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+
+        async function validateAddress() {
+            const userId = document.getElementById("validateUserId").value;
+
+            if (!userId) {
+                alert("Please enter a User ID");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/validate`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ user: userId })
+                });
+
+                const data = await response.json();
+                document.getElementById("validationResult").value = JSON.stringify(data, null, 2);
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+
+        async function generateVAT() {
+            const userId = document.getElementById("vatUserId").value;
+
+            if (!userId) {
+                alert("Please enter a User ID");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/vat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ user: userId })
+                });
+
+                const data = await response.json();
+                document.getElementById("vatResult").value = data.vat_token || JSON.stringify(data, null, 2);
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+    </script>
+
+</body>
+</html>
